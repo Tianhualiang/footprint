@@ -35,6 +35,10 @@ const data = {
           url: "/behavior-records",
         },
         {
+          title: "不良表现",
+          url: "/behavior-records",
+        },
+        {
           title: "住宿管理",
           url: "#",
         },
