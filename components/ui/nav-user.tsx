@@ -1,6 +1,6 @@
 "use client"
 
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 import {
   IconCreditCard,
@@ -35,12 +35,13 @@ export function NavUser({
   user,
 }: {
   user: {
-    name: string
-    email: string
-    avatar: string
-  }
+    name: string;
+    email: string;
+    avatar: string;
+    role: string;
+  };
 }) {
-  const { isMobile } = useSidebar()
+  const { isMobile } = useSidebar();
 
   return (
     <SidebarMenu>
@@ -58,7 +59,7 @@ export function NavUser({
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
                 <span className="truncate text-xs text-muted-foreground">
-                  老师
+                  {user.role}
                 </span>
               </div>
               <IconDotsVertical className="ml-auto size-4" />
@@ -79,7 +80,7 @@ export function NavUser({
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
                   <span className="truncate text-xs text-muted-foreground">
-                    老师
+                    {user.role} | {user.email}
                   </span>
                 </div>
               </div>
@@ -87,8 +88,12 @@ export function NavUser({
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
+                <IconNotification />
+                通知待办
+              </DropdownMenuItem>
+              <DropdownMenuItem>
                 <IconUserCircle />
-                修改密码
+                账号设置
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

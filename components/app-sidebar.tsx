@@ -5,6 +5,8 @@ import * as React from "react";
 import { GalleryVerticalEnd } from "lucide-react";
 import { NavUser } from "@/components/ui/nav-user";
 
+import { useSession } from "next-auth/react";
+
 import {
   Sidebar,
   SidebarContent,
@@ -99,6 +101,8 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: session } = useSession();
+
   return (
     <Sidebar variant="floating" {...props}>
       <SidebarHeader>
@@ -147,9 +151,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         <NavUser
           user={{
-            name: "陈宁",
-            email: "chenning@example.com",
-            avatar: "/avatars/chenning.jpg",
+            name: session?.user?.name || "未知用户",
+            email: session?.user?.email || "unknown@example.com",
+            avatar: session?.user?.image || "/avatars/chenning.jpg",
+            role: session?.user?.role || "未知角色",
           }}
         />
       </SidebarFooter>

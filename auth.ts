@@ -7,13 +7,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
-    //signOut: "/sign-out",
+    signOut: "/sign-out",
   },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const isOnDashboard = nextUrl.pathname.startsWith("/dashboard");
-      console.log("isLoggedIn:", isLoggedIn, "isOnDashboard:", isOnDashboard);
       if (isOnDashboard) {
         if (isLoggedIn) return true;
         return false; // Redirect unauthenticated users to login page
@@ -27,14 +26,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.id = user.id;
         token.role = user.role;
         token.email = user.email;
+        token.name = user.name;
       }
       return token;
     },
     session: async ({ session, token }) => {
       if (token) {
-        session.user.id = token.id as string;
-        session.user.role = token.role as string;
+        session.user.id = token.id;
+        session.user.role = token.role;
         session.user.email = token.email as string;
+        session.user.name = token.name as string;
       }
       return session;
     },
