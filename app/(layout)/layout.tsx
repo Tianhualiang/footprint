@@ -35,7 +35,7 @@ export default async function RootLayout({
     <SidebarProvider
       style={
         {
-          "--sidebar-width": "14rem",
+          "--sidebar-width": "15rem",
         } as React.CSSProperties
       }
     >
