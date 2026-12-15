@@ -2,16 +2,16 @@ import type { DefaultSession } from "next-auth";
 
 declare module "next-auth" {
   interface User {
-    id: string | undefined;
-    role: string | undefined;
-    email?: string | undefined;
+    id: string;
+    role: string;
+    email?: string | null;
   }
 
   interface Session {
     user: {
-      id: string | undefined;
-      role: string | undefined;
-      email?: string | undefined;
+      id: string;
+      role: string;
+      email?: string | null;
     } & DefaultSession["user"];
   }
 }

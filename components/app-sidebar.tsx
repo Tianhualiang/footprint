@@ -153,10 +153,10 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
       <SidebarFooter>
         <NavUser
           user={{
-            name: user?.name || undefined,
-            email: user?.email || undefined,
+            name: user?.name as string,
+            email: user?.email as string,
             avatar: user?.image || "/images/avatar.png",
-            role: user?.role || undefined,
+            role: user?.role as string,
           }}
         />
       </SidebarFooter>
