@@ -35,10 +35,10 @@ export function NavUser({
   user,
 }: {
   user: {
-    name: string;
-    email: string;
+    name: string | undefined;
+    email: string | undefined;
     avatar: string;
-    role: string;
+    role: string | undefined;
   };
 }) {
   const { isMobile } = useSidebar();
