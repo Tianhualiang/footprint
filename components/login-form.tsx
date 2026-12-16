@@ -32,12 +32,10 @@ export function LoginForm({
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">请登录</CardTitle>
-          <CardDescription>
-            请输入账号和密码进行登录
-          </CardDescription>
+          <CardDescription>请输入账号和密码进行登录</CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={dispatch} >
+          <form action={dispatch}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">用户名</FieldLabel>
@@ -62,7 +60,6 @@ export function LoginForm({
                 <Input id="password" type="password" name="password" required />
               </Field>
               <Field>
-                <input type="hidden" name="redirectTo" value="/dashboard" />
                 <Button type="submit">登录</Button>
                 <FieldDescription className="text-center">
                   本平台仅供内部使用，登录账号请联系管理员获取。
@@ -76,5 +73,5 @@ export function LoginForm({
         FOOTPRINT © 2024 All Rights Reserved. <br />
       </FieldDescription>
     </div>
-  )
+  );
 }
