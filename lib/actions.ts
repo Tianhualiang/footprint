@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 import { signIn } from "@/auth";
 import { AuthError } from "next-auth";
@@ -14,14 +14,20 @@ export type LoginState = {
   fieldErrors?: Record<string, string[]>;
 };
 
-export async function authenticate( prevState: string | undefined, formData: FormData ) {
+export async function authenticate(
+  prevState: LoginState | undefined,
+  formData: FormData
+): Promise<LoginState> {
   const validatedFields = loginSchema.safeParse({
     username: formData.get("username"),
     password: formData.get("password"),
   });
 
   if (!validatedFields.success) {
-    return "表单校验失败。";
+    return {
+      error: "表单校验失败",
+      fieldErrors: validatedFields.error.flatten().fieldErrors,
+    };
   }
 
   try {
@@ -34,9 +40,9 @@ export async function authenticate( prevState: string | undefined, formData: For
     if (error instanceof AuthError) {
       switch (error.type) {
         case "CredentialsSignin":
-          return "Invalid credentials.";
+          return { error: "Invalid credentials." };
         default:
-          return "Something went wrong.";
+          return { error: "Something went wrong." };
       }
     }
     throw error;
@@ -44,4 +50,6 @@ export async function authenticate( prevState: string | undefined, formData: For
 
   const { redirect } = await import("next/navigation");
   redirect("/dashboard/test");
+
+  return {};
 }
